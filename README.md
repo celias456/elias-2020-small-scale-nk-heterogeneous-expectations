@@ -212,13 +212,13 @@ The six values are in the order of the columns of Table 4.
 
 ### Run time
 
-Times are from the test machine.
+Times were measured on the test machine, except where the table says otherwise. A single session on its own was not timed.
 
 | Step | Time |
 |---|---|
-| One estimation run of 500,000 draws, samples of 102 or 112 quarters | 28 to 33 minutes with one MATLAB session (extrapolated from 3,000 draws); 54 to 63 minutes with six sessions running at the same time (measured) |
-| One estimation run of 500,000 draws, sample of 214 quarters | 58 minutes with one MATLAB session (extrapolated from 3,000 draws); 105 minutes with six sessions running at the same time (measured) |
-| One estimation run of 500,000 draws, sample of 45 quarters (`Expectation Data`) | 30 minutes with up to six sessions running at the same time (measured) |
+| One estimation run of 500,000 draws, samples of 102 or 112 quarters | 48 to 50 minutes with two MATLAB sessions running at the same time; 54 to 63 minutes with six |
+| One estimation run of 500,000 draws, sample of 214 quarters | 105 minutes with six MATLAB sessions running at the same time |
+| One estimation run of 500,000 draws, sample of 45 quarters (`Expectation Data`) | 30 minutes with up to six sessions running at the same time |
 | Table 4 script | a few seconds |
 | `estimation.m` in a first-draft folder, 300,000 draws | roughly 2.5 to 4 hours (extrapolated from 2,000 draws, which took 58 to 97 seconds) |
 
@@ -263,7 +263,7 @@ Checked on 18 December 2026 with MATLAB R2025a on Windows 11, on copies of this 
 | `Expectation Data/ALHE3` | Pre-Great Moderation | 0.292 | −232.672 | −232.7 |
 | `Expectation Data/AL` | Pre-Great Moderation | 0.291 | −240.833 | −240.8 |
 
-Because of a time limit on single runs on the test machine, each chain was made in segments of 26 minutes: in the copy, `<prefix>_random_walk_metropolis_hastings_algorithm.m` was given extra lines that save the draws and the state of the random number generator at the end of a segment and continue from them in the next. The lines of the algorithm were not changed. For a chain of 3,000 draws, the run in segments and the run in one piece gave identical draws and identical results. The commands of steps 1 and 2 were also run exactly as written on a fresh copy of this repository, the estimation commands with `number_draws` set to 2,000.
+Because of a time limit on single runs on the test machine, each chain was made in segments of 26 minutes: in the copy, `<prefix>_random_walk_metropolis_hastings_algorithm.m` was given extra lines that save the draws and the state of the random number generator at the end of a segment and continue from them in the next. The lines of the algorithm were not changed. For a chain of 3,000 draws, the run in segments and the run in one piece gave identical draws and identical results. The commands of steps 1 and 2 were also run exactly as written on a fresh copy of this repository, the estimation commands with `number_draws` set to 2,000. Two of the full runs (`NIPA Data/ALHE3` with the CBO output gap, pre-Great Moderation, and Great Moderation with the older data file) were then repeated in one piece on a fresh copy, following step 1 as written; they gave the same acceptance rates, log marginal likelihoods and posterior tables as the runs in segments.
 
 The scaling parameter, the starting values, the seed and the number of draws were the stored ones in every run. Where a column is reproduced, all 45 printed values are equal, which indicates that the stored code gives the author's draws again in R2025a.
 
