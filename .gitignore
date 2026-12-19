@@ -6,7 +6,7 @@
 .DS_Store
 Thumbs.db
 
-# Saved result workspaces (large; see "Archived files" in the README)
+# Saved result workspaces (the main scripts save nothing; these are large if saved by hand)
 *results*.mat
 
 # Dynare output
