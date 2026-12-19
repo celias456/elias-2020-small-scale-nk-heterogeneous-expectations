@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the paper listed under preferred-citation."
+type: software
+title: "Replication package for: Bayesian Estimation of a Small-Scale New Keynesian Model with Heterogeneous Expectations"
+authors:
+  - family-names: Elias
+    given-names: Christopher J.
+    affiliation: Eastern Michigan University
+repository-code: "https://github.com/celias456/elias-2020-small-scale-nk-heterogeneous-expectations"
+license: MIT
+preferred-citation:
+  type: article
+  title: "Bayesian Estimation of a Small-Scale New Keynesian Model with Heterogeneous Expectations"
+  authors:
+    - family-names: Elias
+      given-names: Christopher J.
+  journal: "Macroeconomic Dynamics"
+  volume: 26
+  issue: 4
+  start: 920
+  end: 944
+  year: 2022
+  doi: "10.1017/S1365100520000401"

@@ -1,0 +1,21 @@
+# Editor backup and autosave files
+*.m~
+*.asv
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# Saved result workspaces (large; see "Archived files" in the README)
+*results*.mat
+
+# Dynare output
+**/Dynare/+snk*/
+**/Dynare/snk*/
+**/Dynare/*.log
+**/Dynare/*_results.mat
+**/Dynare/*_mode.mat
+**/Dynare/*_mh_mode.mat
+**/Dynare/*.eps
+**/Dynare/*.pdf
+**/Dynare/*.fig
