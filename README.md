@@ -10,7 +10,7 @@ The paper estimates a small-scale New Keynesian model with constant gain adaptiv
 
 ## Requirements
 
-- MATLAB with the Statistics and Machine Learning Toolbox (`mvnrnd`, `unifrnd`, `normrnd`, `chi2inv`; the first-draft code also calls `betapdf`, `gampdf`, `normpdf`, `unifpdf`) and the Control System Toolbox (`dlyap`, called by `kalman_filter_initialize.m`).
+- MATLAB with the Statistics and Machine Learning Toolbox (`mvnrnd`, `unifrnd`, `normrnd`, `chi2inv`) and the Control System Toolbox (`dlyap`, called by `kalman_filter_initialize.m`).
 - Dynare is needed only for the three `.mod` files, which are not part of the replication steps; see [Dynare files](#dynare-files).
 
 The results in the paper were most likely produced with MATLAB R2018a or R2019b on Windows 10: figure files that the author saved between October and December 2019 name these two releases. The release was not recorded with the results. This package was tested with MATLAB R2025a on Windows 11. See [Verification](#verification) for what was tested.
@@ -23,7 +23,7 @@ The results in the paper were most likely produced with MATLAB R2018a or R2019b 
 | `Expectation Data` | The estimation with the expected output gap and expected inflation from the Survey of Professional Forecasters as observables | A3, A4 |
 | `Alternative Taylor Rule` | The estimation with the contemporaneous monetary policy rule | A5, A6 |
 | `Data` | The author's two data workbooks | |
-| `Model - Homogeneous AL`, `Model - Heterogeneous AL Version 1` to `Version 3`, `Model - RE` | Code of the first draft of the paper (2018); not used for any result in the article | |
+| `Results` | The author's two results workbooks; see [Results workbooks](#results-workbooks) | 3, 4, A2, A4, A6 |
 
 Each of the first three folders has one folder per model. Each model folder is self-contained, and its scripts are run from inside it.
 
@@ -60,8 +60,6 @@ Scripts that are not main scripts:
 - `snk_ree.m` (in `NIPA Data/ALHE3` and in the three `RE` folders) calculates the rational expectations solution at parameter values that are typed in the script.
 
 No result in the article comes from the last two scripts.
-
-**The first-draft folders.** The five `Model - ...` folders hold the code of the first draft of the paper, written in April and May 2018. That draft had two agent types, a sample of 1954Q3–2017Q4, 300,000 draws and different priors. In each folder `estimation.m` is the main script; `model.m`, `posterior.m`, `kf.m` (and `kf2.m` in `Model - RE`), `mlike.m` and `invgamma_pdf.m` are the functions that it calls; `Data.csv` is the data (the same file in all five folders), and `Quarter.csv` in `Model - Heterogeneous AL Version 2` is read by that folder's `model.m`. None of the numbers in the article comes from this code. The folders are kept as they were in v1.0.0.
 
 ## Data
 
@@ -105,6 +103,14 @@ The source files that the author downloaded are not in this repository:
 
 The values of these series that the author used are in the workbooks.
 
+### Results workbooks
+
+`Results/Bayes Factor.xlsx` and `Results/Forecast Performance.xlsx` are the author's records of two sets of results. No script reads or writes them.
+
+- `Bayes Factor.xlsx` has one sheet for each of Tables 3, A2, A4 and A6 (`NIPA Data`, `HP Filter`, `Expectation Data`, `Alternative MP Rule`). Each sheet holds the log marginal likelihoods of the AL and HE models (`ALHE` in the workbook) as printed in the paper, with one decimal place, and the formulas that give the log Bayes factor.
+- `Forecast Performance.xlsx` holds, for the three samples, the mean squared forecast errors of Table 4 with four decimal places and the variances of the forecasts, which are not in the article. They are the variables `*_mean_squared_error` and `*_forecast_variance` of `NIPA Data/ALHE3/snk_alhe3_generate_expectation_graphs.m`.
+- The copies in this repository differ from the author's files in one respect: the folder path that Excel stores inside a workbook was removed. All cells, formulas and stored values are unchanged.
+
 ### Starting values, priors and proposal covariance
 
 - The starting values and the priors are typed in `<prefix>_load_data_set.m`, one block per sample. Each parameter is a row of four numbers: the starting value, the code of the prior distribution and its two hyperparameters. The codes are listed at the top of `log_prior_calculate.m`: 1 beta, 2 gamma, 3 normal, 4 inverse gamma, 5 uniform. A comment in the code says that the starting values are the values at the posterior mode, obtained from Dynare. The Dynare files describe the rational expectations model, which has no learning parameters; where the starting values of the learning parameters come from is not documented.
@@ -119,13 +125,13 @@ The main scripts save nothing to disk, and no saved draws are distributed with t
 
 ### Settings of the stored code
 
-The code is stored as the author left it. The sample and, in `NIPA Data`, the measure of the output gap are set in the main script, and **the stored values are not those of the main text**: every main script in `NIPA Data` is stored with `output_gap_identifier = 2`, the HP-filtered output gap of Appendix A.1. Tables 2 and 3 need `output_gap_identifier = 1`.
+The sample and, in `NIPA Data`, the measure of the output gap are set in the main script. The main scripts in `NIPA Data` are stored with `output_gap_identifier = 1`, the output gap of the main text (Tables 2 and 3). In v1.0.0 they were stored with `output_gap_identifier = 2`, the HP-filtered output gap of Appendix A.1; this is the only change to a code file since v1.0.0. The stored sample differs from script to script, so set `data_set_identifier` before each run.
 
 | Main script | `data_set_identifier`: line, stored value | `output_gap_identifier`: line, stored value |
 |---|---|---|
-| `NIPA Data/ALHE3/snk_alhe3_main.m` | line 25, 2 | line 30, 2 |
-| `NIPA Data/AL/snk_al_main.m` | line 24, 1 | line 29, 2 |
-| `NIPA Data/ALHE1/snk_alhe1_main.m`, `NIPA Data/ALHE2/snk_alhe2_main.m`, `NIPA Data/RE/snk_re_main.m` | line 25, 3 | line 30, 2 |
+| `NIPA Data/ALHE3/snk_alhe3_main.m` | line 25, 2 | line 30, 1 |
+| `NIPA Data/AL/snk_al_main.m` | line 24, 1 | line 29, 1 |
+| `NIPA Data/ALHE1/snk_alhe1_main.m`, `NIPA Data/ALHE2/snk_alhe2_main.m`, `NIPA Data/RE/snk_re_main.m` | line 25, 3 | line 30, 1 |
 | `Expectation Data/ALHE3/snk_alhe3_main.m`, `Alternative Taylor Rule/ALHE3/snk_alhe3_main.m` | line 26, 3 | |
 | `Expectation Data/AL/snk_al_main.m`, `Alternative Taylor Rule/AL/snk_al_main.m` | line 25, 3 | |
 | `Expectation Data/ALHE1/snk_alhe1_main.m`, `Expectation Data/ALHE2/snk_alhe2_main.m` | line 26, 3 | |
@@ -155,7 +161,7 @@ The cases that were tested are the six with the CBO output gap and the pre-Great
 
 | Table | Model folder | Settings |
 |---|---|---|
-| 2 | `NIPA Data/ALHE3` | `output_gap_identifier = 1`; `data_set_identifier` = 1, 2, 3 for the three pairs of columns |
+| 2 | `NIPA Data/ALHE3` | `output_gap_identifier = 1` (as stored); `data_set_identifier` = 1, 2, 3 for the three pairs of columns |
 | 3 | `NIPA Data/AL` and `NIPA Data/ALHE3` | the same |
 | A1 | `NIPA Data/ALHE3` | `output_gap_identifier = 2`; `data_set_identifier` = 1, 2, 3 |
 | A2 | `NIPA Data/AL` and `NIPA Data/ALHE3` | the same |
@@ -220,13 +226,12 @@ Times were measured on the test machine, except where the table says otherwise. 
 | One estimation run of 500,000 draws, sample of 214 quarters | 105 minutes with six MATLAB sessions running at the same time |
 | One estimation run of 500,000 draws, sample of 45 quarters (`Expectation Data`) | 30 minutes with up to six sessions running at the same time |
 | Table 4 script | a few seconds |
-| `estimation.m` in a first-draft folder, 300,000 draws | roughly 2.5 to 4 hours (extrapolated from 2,000 draws, which took 58 to 97 seconds) |
 
 The workspace after an estimation run takes 7 to 18 MB if it is saved. Memory use was not measured.
 
 ## Verification
 
-Checked on 18 December 2026 with MATLAB R2025a on Windows 11, on copies of this repository. The tables of the paper were read from the published article; the author's final manuscript has the same values. "The author's records" are two results workbooks (the log marginal likelihoods and Bayes factors, and the mean squared forecast errors), the logs of the author's Dynare runs, and seven MATLAB workspaces that the author saved in October and November 2019. None of the seven is the run behind a published column. These records are not part of this repository.
+Checked on 18 December 2026 with MATLAB R2025a on Windows 11, on copies of this repository. The tables of the paper were read from the published article; the author's final manuscript has the same values. "The author's records" are the two workbooks in `Results`, the logs of the author's Dynare runs, and seven MATLAB workspaces that the author saved in October and November 2019. None of the seven is the run behind a published column. The logs and the workspaces are not part of this repository.
 
 | Result | Status | How it was checked |
 |---|---|---|
@@ -289,9 +294,9 @@ The paper says that the scaling parameter is set to give an acceptance rate betw
 
 The largest difference in the column is in the upper bound of the interval of i_x: 1.102 against 0.986 in the paper. The data file of this sample is the same in the two versions. The published column most likely comes from a run with a different scaling parameter, or with different starting values, from the ones that are stored; the author's records do not say which. No other setting was tried.
 
-**Bayes factors.** The author's workbook calculates each log Bayes factor from the two log marginal likelihoods rounded to one decimal place, as in the command in step 1. The Bayes factors printed in the twelve columns of Tables 3, A2, A4 and A6 are equal to this formula applied to the log marginal likelihoods printed in the same tables. With the log marginal likelihoods of the runs, rounded in the same way, the formula gives 14.4 and 0.22 for the first two Bayes factors of Table 3 (Great Moderation: older data file), 10.9 for the first of Table A2 and 3.5 for the first of Table A4, as in the paper, and 14.7 for the third of Table 3 (14.6 in the paper), because the log marginal likelihood of the HE model differs. From the unrounded values of the runs, the Great Moderation Bayes factor of Table 3 is 0.20.
+**Bayes factors.** `Results/Bayes Factor.xlsx` calculates each log Bayes factor from the two log marginal likelihoods rounded to one decimal place, as in the command in step 1. The Bayes factors printed in the twelve columns of Tables 3, A2, A4 and A6 are equal to this formula applied to the log marginal likelihoods printed in the same tables. With the log marginal likelihoods of the runs, rounded in the same way, the formula gives 14.4 and 0.22 for the first two Bayes factors of Table 3 (Great Moderation: older data file), 10.9 for the first of Table A2 and 3.5 for the first of Table A4, as in the paper, and 14.7 for the third of Table 3 (14.6 in the paper), because the log marginal likelihood of the HE model differs. From the unrounded values of the runs, the Great Moderation Bayes factor of Table 3 is 0.20.
 
-**Table 4.** The script gives the published values for the pre-Great Moderation and pre-Great Recession panels when the posterior means are typed as printed in Table 2, with three decimal places. For the Great Moderation panel this gives 1.39, 1.53, 8.61, 23.53, 1.37 and 3.67, of which two agree with the paper (1.39, 1.54, 8.19, 21.66, 1.34, 3.67). Table 2 prints the gain of agent type B as 0.000; its posterior mean in the run that reproduces the column is 0.00003, and the upper bound of its interval is 0.0001. With `gn_B = 0.0001` the script gives all six published values, and the values of the author's workbook to four decimal places. The panel is calculated with the stored Great Moderation data file; with the older file, the values of the workbook were not obtained for any value of this gain that was tried (75 values between 0 and 0.002; the closest result differs by 0.07). The parameter values of this panel therefore come from the estimation with the older file, and the forecasts from the stored file.
+**Table 4.** The script gives the published values for the pre-Great Moderation and pre-Great Recession panels when the posterior means are typed as printed in Table 2, with three decimal places. For the Great Moderation panel this gives 1.39, 1.53, 8.61, 23.53, 1.37 and 3.67, of which two agree with the paper (1.39, 1.54, 8.19, 21.66, 1.34, 3.67). Table 2 prints the gain of agent type B as 0.000; its posterior mean in the run that reproduces the column is 0.00003, and the upper bound of its interval is 0.0001. With `gn_B = 0.0001` the script gives all six published values, and the values of `Results/Forecast Performance.xlsx` to four decimal places. The script as stored also gives the six forecast variances of the pre-Great Recession panel of the workbook; the variances of the other two panels were not checked. The panel is calculated with the stored Great Moderation data file; with the older file, the values of the workbook were not obtained for any value of this gain that was tried (75 values between 0 and 0.002; the closest result differs by 0.07). The parameter values of this panel therefore come from the estimation with the older file, and the forecasts from the stored file.
 
 **The IS equation in `NIPA Data`.** Equation (1) of the paper is x_t = Ê_t x_{t+1} − σ⁻¹(i_t − Ê_t π_{t+1}) + u^x_t, where Ê is the average of the expectations of the three agent types, weighted by their proportions. Expected inflation of every agent type therefore enters the output gap equation with a positive sign. In `snk_alhe3_build_state_space_matrices.m` in `NIPA Data/ALHE3` (lines 108 and 109; the same two lines are in `ALHE1` and `ALHE2`), expected inflation of type-A agents enters with a positive sign and expected inflation of type-B and type-C agents with a negative sign: the terms are `- (sigma^-1)*alpha_B*B_02*rho_x` and `- (sigma^-1)*(1-alpha_A-alpha_B)*C_02*rho_pi`. The functions `snk_alhe3_estability.m` in the same folder and `snk_alhe3_build_state_space_matrices.m` in `Expectation Data` and `Alternative Taylor Rule` have a positive sign for all three types. In the AL model the proportions of types B and C are zero, so the two terms vanish.
 
@@ -300,20 +305,18 @@ The HE results of Tables 2, 3, 4, A1 and A2 are the results of the code as store
 **Other differences between the article and the files.**
 
 - Appendix B says that the samples with expectation data start in 1968Q1. The series in the data files and in the workbook start in 1968Q4.
-- The stored main scripts in `NIPA Data` have the output gap setting of Appendix A.1, not that of the main text; see [Settings of the stored code](#settings-of-the-stored-code).
+- In v1.0.0 the main scripts in `NIPA Data` have the output gap setting of Appendix A.1, not that of the main text; see [Settings of the stored code](#settings-of-the-stored-code).
 
 **Other scripts.**
 
-- All 13 main scripts run without error in R2025a as stored, with `number_draws` set to 2,000: the five models in `NIPA Data` and in `Expectation Data` and the three in `Alternative Taylor Rule`.
+- All 13 main scripts run without error in R2025a as stored, with `number_draws` set to 2,000: the five models in `NIPA Data` and in `Expectation Data` and the three in `Alternative Taylor Rule`. The five in `NIPA Data` were run with both settings of the output gap.
 - `snk_alhe3_estability_simulation.m` (three folders) and `snk_ree.m` (four folders) run without error as stored.
-- `estimation.m` in each of the five first-draft folders runs without error with `D` set to 2,000.
-- No function that the code calls is missing in R2025a, and no code file was changed.
+- No function that the code calls is missing in R2025a. Nothing in the code had to be changed for it to run.
 
 **Not tested.**
 
 - The Great Moderation and pre-Great Recession columns of Tables A1 to A4, and Tables A5 and A6 as a whole.
 - Full runs of the `ALHE1`, `ALHE2` and `RE` models, which the paper does not report.
-- Full runs of the first-draft code.
 - The estimation of the HE model with a positive sign for all three agent types in the IS equation.
 - Other values of the scaling parameter for the pre-Great Recession column of Table 2.
 - The convergence diagnostics, the histograms and the trace plots, beyond the fact that they are produced without error.
@@ -351,7 +354,7 @@ The differences from the author's logs were not investigated. The mode search wi
 
 These files were written by others and are included because the code calls them. They are not covered by the license of this repository; the rights remain with their authors.
 
-- `gensys.m`, `qzdiv.m` and `qzswitch.m`, by Christopher A. Sims (in every model folder and in the first-draft folders). The headers of `qzdiv.m` and `qzswitch.m` carry the notice "Copyright: C.A. Sims, 1996, Yale University".
+- `gensys.m`, `qzdiv.m` and `qzswitch.m`, by Christopher A. Sims (in every model folder). The headers of `qzdiv.m` and `qzswitch.m` carry the notice "Copyright: C.A. Sims, 1996, Yale University".
 - `apm.m`, `momentg.m` and `chis_prb.m`, by James P. LeSage (in every model folder). The headers of the first two say that they draw on MATLAB programs by Siddhartha Chib.
 - `gewconv_diagnostic.m` (in every model folder). The file names no author; its comments refer to the defaults of Dynare.
 
@@ -360,7 +363,10 @@ Some of the author's functions follow published sources, which their comments na
 ## Versions
 
 - **v1.0.0** is the code as it was when the paper was published.
-- Changes since v1.0.0: no code file, data file or parameter file was changed or removed. Added: the three Dynare model files with the data files that they name (`NIPA Data/RE/Dynare`, `Expectation Data/RE/Dynare`, `Alternative Taylor Rule/RE/Dynare`), the two data workbooks in `Data`, a license, a citation file and a `.gitignore` file. This README replaces the short one of v1.0.0.
+- Changes since v1.0.0:
+  - Changed: `output_gap_identifier` in the five main scripts of `NIPA Data`, from 2 (Appendix A.1) to 1 (main text). No other code file, and no data file or parameter file, was changed.
+  - Removed: the folders `Model - Homogeneous AL`, `Model - Heterogeneous AL Version 1`, `Version 2` and `Version 3`, and `Model - RE`. They hold the code of the first draft of the paper (2018), which had two agent types, a sample of 1954Q3–2017Q4 and different priors. No result in the article comes from that code. The folders remain in v1.0.0.
+  - Added: the three Dynare model files with the data files that they name (`NIPA Data/RE/Dynare`, `Expectation Data/RE/Dynare`, `Alternative Taylor Rule/RE/Dynare`), the two data workbooks in `Data`, the two results workbooks in `Results`, a license, a citation file and a `.gitignore` file. This README replaces the short one of v1.0.0.
 
 ## Citation
 
