@@ -27,7 +27,7 @@ data_set_identifier = 2;
 %Output gap measure used in data set
 %1 = CBO estimate
 %2 = HP filter
-output_gap_identifier = 2;
+output_gap_identifier = 1;
 
 [data,Sigma_hat,c,first_observation,Sigma_u_sd,theta,prior_information] = snk_alhe3_load_data_set(data_set_identifier,output_gap_identifier);
 
